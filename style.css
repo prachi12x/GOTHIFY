@@ -1,0 +1,157 @@
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=UnifrakturCook:wght@700&display=swap');
+
+/* ===== ROOT COLORS ===== */
+:root{
+  --bg:#050406;
+  --panel:#0e0c11;
+  --text:#e8e2de;
+  --accent:#7c0517;
+  --accent2:#2e0308;
+  --muted:#9a8f8f;
+  --border:#2b0a0f;
+  --scroll:#f3ecde;
+}
+
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===== GLOBAL ===== */
+html,body{height:100%}
+body{
+  background:var(--bg) fixed center/cover url("for\ background.jpg");
+  color:var(--text);
+  font-family:"Cinzel", serif;
+  cursor:url("direct-selection.png"), auto;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* background overlays */
+.bg-overlay{position:fixed;inset:0;background:#0007;z-index:-4}
+.fog{position:fixed;inset:0;background:url("img:fog.zip") repeat-x;opacity:.32;background-size:160%;animation:fogMove 40s linear infinite;mix-blend-mode:screen;z-index:-3}
+@keyframes fogMove{0%{background-position:0 0}100%{background-position:500px 0}}
+
+/* ===== UTILS ===== */
+.container{max-width:1100px;margin:0 auto;padding:30px}
+.center{text-align:center}
+
+/* ===== RAVENS ===== */
+.raven{position:fixed;width:90px;opacity:.45;animation:fly 28s linear infinite;z-index:-2;pointer-events:none}
+@keyframes fly{0%{transform:translate(-12vw,18vh) scale(.6)}100%{transform:translate(112vw,-12vh) scale(.6)}}
+
+/* ===== LOGO ===== */
+.logo{font-family:"UnifrakturCook";font-size:64px;letter-spacing:10px;color:var(--accent);text-shadow:0 0 16px var(--accent),0 0 40px var(--accent2);animation:logoPulse 4s ease-in-out infinite;margin-bottom:8px}
+@keyframes logoPulse{0%{text-shadow:0 0 12px var(--accent)}50%{text-shadow:0 0 48px var(--accent)}100%{text-shadow:0 0 12px var(--accent)}}
+
+/* ===== VINYL (rotating) ===== */
+.vinyl{width:94px;display:block;margin:8px auto 0;animation:spinslow 15s linear infinite;opacity:.8}
+@keyframes spinslow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* ===== EQUALIZER BARS ===== */
+.bars{width:78px;height:44px;margin:12px auto;display:flex;gap:6px;align-items:end}
+.bars span{background:var(--accent);display:block;width:8px;border-radius:3px;animation:beat 1s infinite ease-in-out}
+.bars span:nth-child(2){animation-delay:.12s}
+.bars span:nth-child(3){animation-delay:.24s}
+.bars span:nth-child(4){animation-delay:.36s}
+@keyframes beat{0%{height:12px}50%{height:44px}100%{height:12px}}
+
+/* ===== LOGIN PAGE ===== */
+.login-container{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:380px;padding:36px;border-radius:8px;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(255,255,255,0.02));border:1px solid #3b0810;backdrop-filter:blur(6px)}
+.login-box .title{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}
+.login-box input{width:100%;padding:12px;margin-top:12px;border-radius:5px;border:1px solid #231216;background:#0b0b0c;color:var(--text)}
+.login-box button{width:100%;padding:12px;margin-top:16px;border-radius:6px;border:none;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;transition:.25s}
+.login-box button:hover{transform:translateY(-3px);opacity:.9;letter-spacing:1px}
+
+/* ===== SCROLL-STYLE NAV (left) ===== */
+.scroll-nav{
+  position:fixed;
+  left:18px;top:50%;transform:translateY(-50%);
+  width:120px;padding:14px;border-radius:8px;background:linear-gradient(180deg,#0a0607cc,#160c0f88);
+  border:1px solid #31050b;backdrop-filter:blur(6px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+}
+.scroll-nav .scroll-sheet{
+  background:linear-gradient(180deg,#f7efe0,#e8dcc9);
+  color:#241a12;padding:10px;border-radius:4px;border:2px solid #bfae88;
+  font-family:Georgia,serif;font-weight:700;text-align:center;letter-spacing:1px;
+  box-shadow: inset 0 6px 12px rgba(0,0,0,0.08);
+}
+.scroll-nav nav{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.scroll-nav a{display:block;padding:8px 6px;text-decoration:none;color:var(--text);border-radius:4px;border:1px solid transparent;transition:.2s;background:transparent}
+.scroll-nav a:hover{background:#200409;border-color:var(--accent);transform:translateX(4px)}
+.scroll-nav .skull{display:flex;justify-content:center;margin-top:10px;opacity:.85}
+
+/* ===== MAIN HEADER ===== */
+header{padding:80px 0 18px;text-align:center;background:linear-gradient(180deg,transparent,#0006);border-bottom:1px solid #190209}
+header h2{font-size:28px;color:var(--muted);margin-top:6px}
+
+/* ===== BLADE DIVIDER ===== */
+.blade{
+  height:18px;margin:18px 0;position:relative;
+}
+.blade::before,.blade::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);width:calc(66%);height:2px;background:linear-gradient(90deg,#fff2,#0000);opacity:.08
+}
+.blade::after{height:10px;border-left:1px solid rgba(255,255,255,0.03);border-right:1px solid rgba(255,255,255,0.03);transform:translateX(-50%) rotate(4deg);background:linear-gradient(90deg,#300 10%,transparent 50%)}
+
+/* ===== GRID / CARDS ===== */
+.section{padding:28px 30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:18px}
+.card{background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(255,255,255,0.01));border:1px solid #2f0810;padding:18px;border-radius:8px;backdrop-filter:blur(6px);transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px}
+
+/* ===== SPOTIFY LINK (GOTHIC BUTTON) with BLOOD DRIP ===== */
+.spotify-link{
+  display:inline-block;padding:12px 18px;background:#1b0306;color:var(--text);text-decoration:none;border-radius:6px;border:1px solid var(--accent);font-weight:700;letter-spacing:.6px;transition:.3s;position:relative;overflow:visible;
+}
+.spotify-link:hover{background:var(--accent);transform:scale(1.04);box-shadow:0 8px 30px rgba(124,5,23,0.12)}
+
+/* blood drip effect (pure CSS) */
+.spotify-link::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-4px;width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:
+  -18px 6px 0 0 var(--accent), -10px 8px 0 0 var(--accent), 10px 6px 0 0 var(--accent), 22px 9px 0 0 var(--accent);
+  opacity:0;transition:.25s;filter:blur(.6px)
+}
+.spotify-link:hover::after{opacity:1;animation:drip 1.6s linear infinite}
+@keyframes drip{
+  0%{transform:translateX(-50%) translateY(0);opacity:1}
+  40%{transform:translateX(-50%) translateY(6px)}
+  80%{transform:translateX(-50%) translateY(12px);opacity:.6}
+  100%{transform:translateX(-50%) translateY(16px);opacity:0}
+}
+
+/* ===== COBWEB / WEB BORDERS ===== */
+.cobweb{
+  position:fixed;inset:14px;border-radius:18px;padding:10px;pointer-events:none;
+  background-image:linear-gradient(180deg,transparent,transparent);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,0.02);
+}
+.cobweb::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;background-image:
+  radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02) 0 2px, transparent 3px),
+  radial-gradient(circle at 90% 20%, rgba(255,255,255,0.02) 0 2px, transparent 3px);
+  opacity:.9;mix-blend-mode:overlay;
+}
+
+/* ===== SCROLL PAPER (content wrapper) ===== */
+.paper{
+  max-width:980px;margin:18px auto;padding:26px;border-radius:8px;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(255,255,255,0.02));border:1px solid #31060a;backdrop-filter:blur(6px)
+}
+
+/* ===== ICONS (skull inline svg styling) ===== */
+.icon-skull{width:36px;height:36px;display:inline-block;vertical-align:middle;fill:#dcd3d3;opacity:.95}
+.icon-set{display:flex;gap:8px;align-items:center}
+
+/* ===== SCROLL-STYLE NAV small screen fallback ===== */
+@media(max-width:880px){
+  .scroll-nav{position:static;margin:18px auto;display:flex;justify-content:center;max-width:420px}
+  .scroll-nav .scroll-sheet{font-size:14px;padding:8px}
+  header{padding-top:36px}
+  .logo{font-size:46px;letter-spacing:6px}
+}
+
+/* ===== FINISH ===== */
+footer{padding:40px;text-align:center;color:var(--muted);font-size:14px}

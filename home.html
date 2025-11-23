@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Gothify — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="fog"></div>
+  <div class="cobweb" aria-hidden></div>
+
+  <!-- two floating ravens with different delays -->
+  <img class="raven" src="raven.png" style="top:8vh;left:-18vw;animation-duration:32s" alt="">
+  <img class="raven" src="raven.png" style="top:36vh;left:-12vw;animation-duration:26s;animation-delay:6s" alt="">
+
+  <!-- scroll nav -->
+  <aside class="scroll-nav" aria-label="main menu">
+    <div class="scroll-sheet">GOTHIC MENU</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="#playlists">Playlists</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="skull icon-set" style="margin-top:10px">
+      <!-- more skull SVGs -->
+      <svg class="icon-skull" viewBox="0 0 24 24"><path d="M12 2c-4 0-7 3-7 7 0 3-1 4 1 6 1 1 2 2 2 4v1h8v-1c0-2 1-3 2-4 2-2 1-3 1-6 0-4-3-7-7-7zM9.5 11.5c.8 0 1.5.7 1.5 1.5S10.3 14.5 9.5 14.5 8 13.8 8 13s.7-1.5 1.5-1.5zm5 0c.8 0 1.5.7 1.5 1.5S15.3 14.5 14.5 14.5 13 13.8 13 13s.7-1.5 1.5-1.5z"/></svg>
+      <svg class="icon-skull" viewBox="0 0 24 24"><path d="M12 1C7 1 3 5 3 10c0 3 1 4 2 5 1 1 1 3 1 4v1h10v-1c0-1 0-3 1-4 1-1 2-2 2-5 0-5-4-9-9-9zM8.7 12.6c.6 0 1 .5 1 1s-.4 1-1 1-1-.5-1-1 .4-1 1-1zm6.6 0c.6 0 1 .5 1 1s-.4 1-1 1-1-.5-1-1 .4-1 1-1z"/></svg>
+      <svg class="icon-skull" viewBox="0 0 24 24"><path d="M12 3c-3 0-5 2-5 5 0 2-1 3 1 4 1 1 1 2 1 3v1h6v-1c0-1 0-2 1-3 2-1 1-2 1-4 0-3-2-5-5-5z"/></svg>
+    </div>
+  </aside>
+
+  <header>
+    <div class="logo">GOTHIFY</div>
+    <img src="pngwing.com.png" class="vinyl" alt="vinyl">
+    <h2>Welcome to the Shadows</h2>
+  </header>
+
+  <main class="paper container" role="main">
+
+    <section id="playlists" class="section">
+      <h2 class="center">Dark Playlists</h2>
+      <div class="blade" aria-hidden></div>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Bleeding Roses</h3>
+          <p>Gothic & darkwave collection</p>
+          <div style="margin-top:12px">
+            <a class="spotify-link" href="https://open.spotify.com/playlist/1iWIZDtqnnxF3oiFp4GKT8?si=3Rw9KHgaTQSWzqu0TQLj9Q&pi=AlVygRXLTcmyb" target="_blank">Listen on Spotify</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Ravens & Graves</h3>
+          <p>Nocturnal ambiance & choir</p>
+          <div style="margin-top:12px">
+            <a class="spotify-link" href="https://open.spotify.com/playlist/0ekD3fIrVScnJTFH5K5gbS?si=FJv8-BVSTkWrIgwHAe2nXw&pi=D1DUhDdrRJW7B" target="_blank">Open Album</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Stranger Things</h3>
+          <p>Mysterious ambient tracks</p>
+          <div style="margin-top:12px">
+            <a class="spotify-link" href="https://open.spotify.com/playlist/37i9dQZF1DXc3KPAjGyPdm?si=wPxCt9u-SwWgPfwZLmh57Q&pi=12MG6TcSTCOFU" target="_blank">Play Track</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Coffin Dreams</h3>
+          <p>Dark metal & doom</p>
+          <div style="margin-top:12px">
+            <a class="spotify-link" href="https://open.spotify.com/track/6zYSaOsJpSPQsvXl5wqehl?si=FpOYbU1DS3OxWky5Nocpdg&context=spotify%3Asearch%3Acoffin%2Bdreams" target="_blank">Listen</a>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>For once-hate</h3>
+        <p>Gothic rock & darkwave</p>
+        <div style="margin-top:12px">
+            <a class="spotify-link" href="https://open.spotify.com/playlist/4BTZ0bHJ0mjL2svhcqoYnO?si=lvfQfdkgRz6GunbIPMu7Cw&pi=a3oufS9eSp-Ef" target="_blank">playlist</a>
+        </div>
+      </article>
+      
+    </section>
+
+    <div class="blade" aria-hidden></div>
+
+    <!-- gallery & lunar cycle -->
+    <section id="gallery" class="section">
+      <h2 class="center">Crypt Gallery</h2>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:18px">
+        <!-- simple CSS lunar cycle animation using pseudo-element -->
+        <div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(180deg,#fff,#cfcfcf);position:relative;box-shadow:0 8px 30px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center">
+          <div style="width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff, #bdbdbd 40%, #666 70%);position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,0.55);border-radius:50%;transform-origin:0 50%;animation:lunar 9s linear infinite"></div>
+          </div>
+        </div>
+
+        <div style="width:120px;height:120px;border-radius:8px;background:#00000066;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)">
+          <div style="text-align:center">
+            <img src="pngwing.com.png" style="width:72px;opacity:.9" alt="vinyl">
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Spinning Vinyl</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="blade" aria-hidden></div>
+
+    <section id="about" class="section">
+      <h2 class="center">About</h2>
+      <div style="max-width:780px;margin:14px auto;color:var(--muted);line-height:1.6">
+        Gothify is a sanctuary for the souls drawn to the night.
+A curated space of melancholic soundscapes, ritual ambience, and haunting melodies.
+Here, music is not consumed — it is worshipped.
+
+Enter the darkness.
+Let it echo.
+    </section>
+
+  </main>
+
+  <footer>
+    <small>© Gothify • aesthetic demo • not affiliated with Spotify</small>
+  </footer>
+
+  <!-- lunar cycle keyframes (kept in page for easy editing) -->
+  <style>
+  @keyframes lunar{
+    0%{transform:rotate(0deg) translateX(0) scaleX(1)}
+    25%{transform:rotate(60deg) translateX(0) scaleX(.85)}
+    50%{transform:rotate(120deg) translateX(0) scaleX(.6)}
+    75%{transform:rotate(180deg) translateX(0) scaleX(.85)}
+    100%{transform:rotate(240deg) translateX(0) scaleX(1)}
+  }
+  </style>
+
+</body>
+</html>

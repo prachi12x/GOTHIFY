@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Gothify — Login</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+/* ===== ROOT PALETTE ===== */
+:root{
+  --bg:#050406;
+  --panel:rgba(0,0,0,0.45);
+  --accent:#7c0517;      /* gothic crimson */
+  --accent-dark:#320208;
+  --muted:#b7b0ad;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* ===== BODY & BACKGROUND ===== */
+body{
+  background:var(--bg) fixed center/cover url("img/bg.jpg");
+  font-family:"Cinzel", serif;
+  color: #efeae6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* dark translucent overlay to dim the bg */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+  backdrop-filter: blur(4px);
+  z-index:0;
+}
+
+/* ===== FOG ANIMATION ===== */
+.fog{
+  position:fixed;
+  inset:0;
+  background: url("img/fog.png") repeat-x;
+  background-size:160%;
+  opacity:0.36;
+  mix-blend-mode: screen;
+  z-index:1;
+  animation: fogMove 40s linear infinite;
+}
+@keyframes fogMove{
+  0%{ background-position: 0 0; }
+  100%{ background-position: 420px 0; }
+}
+
+/* ===== FLYING RAVEN ===== */
+.raven{
+  position:fixed;
+  width:110px;
+  z-index:2;
+  pointer-events:none;
+  opacity:0.45;
+  animation: ravenFly 26s linear infinite;
+}
+@keyframes ravenFly{
+  0% { transform: translate(-12vw, 12vh) scale(.6) rotate(-6deg); }
+  50%{ transform: translate(50vw, 6vh) scale(.7) rotate(0deg); }
+  100%{ transform: translate(112vw, -6vh) scale(.6) rotate(6deg); }
+}
+
+/* ===== LOGIN BOX ===== */
+.login-box{
+  position:relative;
+  width:380px;
+  max-width:92vw;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(255,255,255,0.01));
+  border: 1px solid rgba(124,5,23,0.18);
+  padding:42px 30px 28px 30px;
+  border-radius:10px;
+  box-shadow: 0 12px 34px rgba(0,0,0,0.6);
+  z-index:3;
+  backdrop-filter: blur(6px);
+  overflow:visible;
+}
+
+/* decorative blood-drip strip on top */
+.drip{
+  position:absolute;
+  top:-24px;
+  left:0;
+  right:0;
+  height:28px;
+  background: url("blood.png") repeat-x center/contain;
+  z-index:4;
+  pointer-events:none;
+}
+
+/* ===== LOGO ===== */
+.logo{
+  font-family:"UnifrakturCook";
+  font-size:52px;
+  text-align:center;
+  color:var(--accent);
+  margin-bottom:14px;
+  text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent-dark);
+  line-height:1;
+  transform: translateZ(0);
+  animation: logoPulse 4s ease-in-out infinite;
+}
+@keyframes logoPulse{
+  0%{ text-shadow: 0 0 12px var(--accent) }
+  50%{ text-shadow: 0 0 48px var(--accent) }
+  100%{ text-shadow: 0 0 12px var(--accent) }
+}
+
+/* ===== FORM ===== */
+form{ margin-top:6px }
+.input-field{
+  width:100%;
+  padding:12px 14px;
+  margin:10px 0;
+  border-radius:6px;
+  background:#0f0c12;
+  border:1px solid rgba(60,10,14,0.6);
+  color: #efeae6;
+  font-size:15px;
+}
+.input-field::placeholder{ color: #9f9b99; }
+
+/* ===== BUTTON ===== */
+.btn{
+  display:block;
+  width:100%;
+  padding:13px 14px;
+  margin-top:12px;
+  border-radius:6px;
+  border:0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  color:#fff;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow: 0 8px 26px rgba(124,5,23,0.15);
+  transition: transform .18s ease, filter .18s ease, letter-spacing .18s;
+}
+.btn:hover{
+  transform: translateY(-4px) scale(1.01);
+  filter: brightness(1.06);
+  letter-spacing: 2px;
+}
+
+/* small accessibility focus */
+.input-field:focus, .btn:focus{
+  outline: 2px solid rgba(124,5,23,0.14);
+  outline-offset: 2px;
+}
+
+/* ===== FOOTER TEXT INSIDE BOX ===== */
+.login-note{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:480px){
+  .logo{font-size:40px}
+  .login-box{padding:28px 18px}
+  .drip{top:-18px;height:20px}
+  .raven{width:76px}
+}
+</style>
+</head>
+
+<body>
+  <!-- fog overlay (animated) -->
+  <div class="fog" aria-hidden></div>
+
+  <!-- flying raven (decorative) -->
+  <img src="raven.png" alt="" class="raven" style="top:6vh; left:-14vw;">
+
+  <!-- login box -->
+  <div class="login-box" role="region" aria-label="Login form">
+    <!-- blood drip (decorative image) -->
+    <div class="drip" aria-hidden></div>
+
+    <!-- gothic logo -->
+    <div class="logo" aria-hidden>GOTHIFY</div>
+
+    <!-- form: purely visual; change action to your real target if you add server -->
+    <form action="home.html" method="get" novalidate>
+      <label class="sr-only" for="user">Username</label>
+      <input id="user" name="user" class="input-field" type="text" placeholder="Username" autocomplete="username">
+
+      <label class="sr-only" for="pass">Password</label>
+      <input id="pass" name="pass" class="input-field" type="password" placeholder="Password" autocomplete="current-password">
+
+      <button class="btn" type="submit">ENTER DARKNESS</button>
+    </form>
+
+    <div class="login-note">No account needed — this demo links to the home page.</div>
+  </div>
+</body>
+</html>
